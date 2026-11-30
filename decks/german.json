@@ -1198,6 +1198,36 @@
       "front": "Kannst du das noch mal sagen?",
       "back": "Você pode dizer isso de novo?",
       "initial_due_days": 0
+    },
+    {
+      "id": "de-201",
+      "front": "Heute lerne ich Deutsch.",
+      "back": "Hoje eu estudo alemão.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-202",
+      "front": "Ich arbeite morgen.",
+      "back": "Eu trabalho amanhã.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-203",
+      "front": "Gestern war ich zu Hause.",
+      "back": "Ontem eu estava em casa.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-204",
+      "front": "Übermorgen gehe ich zum Supermarkt.",
+      "back": "Depois de amanhã eu vou ao supermercado.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-205",
+      "front": "Ich war vorgestern im Büro.",
+      "back": "Anteontem eu estava no escritório.",
+      "initial_due_days": 0
     }
   ]
 }
