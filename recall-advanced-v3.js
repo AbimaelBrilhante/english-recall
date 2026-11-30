@@ -149,18 +149,24 @@
     return items;
   });
 
+  function latestFirst(items){
+    return items.map((item,i)=>({item,i}))
+      .sort((a,b)=>(Number((b.item.card||b.item).created)||0)-(Number((a.item.card||a.item).created)||0)||b.i-a.i)
+      .map(x=>x.item);
+  }
   function filterSource(items,source,tag){
+    if(source==='latest')return latestFirst(items);
     if(source==='favorites')return items.filter(x=>x.card.favorite);
     if(source==='difficult')return items.filter(x=>isLeech(x.card));
     if(source==='tag')return items.filter(x=>(x.card.tags||[]).includes(tag));
     return items;
   }
-  function sourceCards(deckId,source,tag){let cards=(state().cards[deckId]||[]).filter(c=>!c.suspended&&!isBuried(c));if(source==='favorites')cards=cards.filter(c=>c.favorite);else if(source==='difficult')cards=cards.filter(isLeech);else if(source==='tag')cards=cards.filter(c=>(c.tags||[]).includes(tag));return cards;}
+  function sourceCards(deckId,source,tag){let cards=(state().cards[deckId]||[]).filter(c=>!c.suspended&&!isBuried(c));if(source==='latest')cards=latestFirst(cards);else if(source==='favorites')cards=cards.filter(c=>c.favorite);else if(source==='difficult')cards=cards.filter(isLeech);else if(source==='tag')cards=cards.filter(c=>(c.tags||[]).includes(tag));return cards;}
 
   function ensureSessionViews(){
     const main=document.querySelector('main.app');if(!main)return;
     if(!document.getElementById('view-rf3-session')){
-      const v=document.createElement('section');v.id='view-rf3-session';v.className='view';v.innerHTML=`<div class="section"><div class="rf2-head"><h2>🎛 Sessão personalizada</h2><button id="rf3SessionBack" class="secondary-btn">← Decks</button></div><p>Escolha tamanho e foco. No modo Cram, nada altera o SRS.</p><div class="rf3-session-grid"><label>Deck<select id="rf3Deck"><option value="en">🇺🇸 English</option><option value="de">🇩🇪 Deutsch</option></select></label><label>Tipo<select id="rf3Type"><option value="srs">Revisão SRS</option><option value="cram">Revisão livre (Cram)</option></select></label><label>Tamanho<select id="rf3Size"><option value="10">10 cards</option><option value="20" selected>20 cards</option><option value="0">Todos</option></select></label><label>Fonte<select id="rf3Source"><option value="due">Pendentes de hoje</option><option value="favorites">Favoritos</option><option value="difficult">Difíceis</option><option value="tag">Uma tag</option><option value="all">Todas as frases</option></select></label><label>Modo<select id="rf3Mode"><option value="smart">🧠 Misto</option><option value="recognition">👁 Compreensão</option><option value="production">🗣 Produção</option></select></label><label>Tag<input id="rf3Tag" placeholder="Interview"></label></div><button id="rf3StartSession" class="primary-btn" style="margin-top:12px;width:100%">Iniciar sessão</button><div id="rf3SessionMsg" class="msg"></div></div>`;main.appendChild(v);
+      const v=document.createElement('section');v.id='view-rf3-session';v.className='view';v.innerHTML=`<div class="section"><div class="rf2-head"><h2>🎛 Sessão personalizada</h2><button id="rf3SessionBack" class="secondary-btn">← Decks</button></div><p>Escolha tamanho e foco. No modo Cram, nada altera o SRS.</p><div class="rf3-session-grid"><label>Deck<select id="rf3Deck"><option value="en">🇺🇸 English</option><option value="de">🇩🇪 Deutsch</option></select></label><label>Tipo<select id="rf3Type"><option value="srs">Revisão SRS</option><option value="cram">Revisão livre (Cram)</option></select></label><label>Tamanho<select id="rf3Size"><option value="10">10 cards</option><option value="20" selected>20 cards</option><option value="0">Todos</option></select></label><label>Fonte<select id="rf3Source"><option value="due">Pendentes de hoje</option><option value="latest">Últimas adicionadas</option><option value="favorites">Favoritos</option><option value="difficult">Difíceis</option><option value="tag">Uma tag</option><option value="all">Todas as frases</option></select></label><label>Modo<select id="rf3Mode"><option value="smart">🧠 Misto</option><option value="recognition">👁 Compreensão</option><option value="production">🗣 Produção</option></select></label><label>Tag<input id="rf3Tag" placeholder="Interview"></label></div><button id="rf3StartSession" class="primary-btn" style="margin-top:12px;width:100%">Iniciar sessão</button><div id="rf3SessionMsg" class="msg"></div></div>`;main.appendChild(v);
       document.getElementById('rf3SessionBack').onclick=()=>core.showView('decks');document.getElementById('rf3StartSession').onclick=startConfiguredSession;
     }
     if(!document.getElementById('view-rf3-cram')){
