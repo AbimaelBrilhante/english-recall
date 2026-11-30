@@ -1228,6 +1228,36 @@
       "front": "Ich war vorgestern im Büro.",
       "back": "Anteontem eu estava no escritório.",
       "initial_due_days": 0
+    },
+    {
+      "id": "de-206",
+      "front": "Der Hut kostet vierzehn Euro.",
+      "back": "O chapéu custa quatorze euros.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-207",
+      "front": "Eine Uhr kostet sechs Euro.",
+      "back": "Um relógio custa seis euros.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-208",
+      "front": "Das Handy ist neu.",
+      "back": "O celular é novo.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-209",
+      "front": "Ich liebe die Cafés in Berlin.",
+      "back": "Eu adoro os cafés de Berlim.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-210",
+      "front": "Es gibt viele Restaurants hier.",
+      "back": "Há muitos restaurantes aqui.",
+      "initial_due_days": 0
     }
   ]
 }
