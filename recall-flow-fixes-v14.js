@@ -96,9 +96,15 @@
     }
     return out;
   }
+  function latestFirst(cards){
+    return cards.map((card,i)=>({card,i}))
+      .sort((a,b)=>(Number(b.card.created)||0)-(Number(a.card.created)||0)||b.i-a.i)
+      .map(x=>x.card);
+  }
   function sourceHfCards(deckId, source, tag) {
     if (source === 'weak') return weakHfCards(deckId);
     if (source === 'recent') return recentHfCards(deckId);
+    if (source === 'latest') return latestFirst(allHfCards(deckId));
     if (source === 'favorites') return allHfCards(deckId).filter(c => c.favorite);
     if (source === 'tag') {
       const q = String(tag || '').trim().toLowerCase();
@@ -118,10 +124,12 @@
   function hfCursorKey(deckId, source) { return `${deckId}|${source}`; }
   function buildHfQueue(deckId, source, tag, order, size) {
     let cards = sourceHfCards(deckId, source, tag);
+    // Choose the latest N first; only then apply random/hard/continue order.
+    if(source === 'latest' && size > 0) cards = cards.slice(0,size);
     if (order === 'random') cards = shuffle(cards);
     else if (order === 'hard') cards = [...cards].sort((a,b) => difficultyScore(b, deckId) - difficultyScore(a, deckId) || Number(a.created || 0) - Number(b.created || 0));
     else {
-      cards = [...cards].sort((a,b) => Number(a.created || 0) - Number(b.created || 0));
+      cards = source === 'latest' ? latestFirst(cards) : [...cards].sort((a,b) => Number(a.created || 0) - Number(b.created || 0));
       const p = loadHfPrefs(), n = Number(p.cursors?.[hfCursorKey(deckId, source)] || 0);
       if (cards.length) {
         const k = ((n % cards.length) + cards.length) % cards.length;
@@ -403,7 +411,7 @@
         <p>Treino contínuo para carro ou academia. Não altera o SRS.</p>
         <div class="rf2-grid">
           <label>Deck<select id="rf2HfDeck" class="setting"><option value="en">🇺🇸 English</option><option value="de">🇩🇪 Deutsch</option></select></label>
-          <label>Frases<select id="rf2HfSource" class="setting"><option value="due">Revisões de hoje</option><option value="weak">Mais difíceis / Weak Spots</option><option value="recent">Difícil / Não lembrei recentes</option><option value="favorites">Favoritas</option><option value="tag">Tag / tema</option><option value="all">Todas as frases</option></select></label>
+          <label>Frases<select id="rf2HfSource" class="setting"><option value="due">Revisões de hoje</option><option value="weak">Mais difíceis / Weak Spots</option><option value="recent">Difícil / Não lembrei recentes</option><option value="latest">Últimas adicionadas</option><option value="favorites">Favoritas</option><option value="tag">Tag / tema</option><option value="all">Todas as frases</option></select></label>
           <label id="rf191HfTagWrap">Tag<input id="rf191HfTag" class="setting" type="text" placeholder="Interview"></label>
           <label>Quantidade<select id="rf191HfSize" class="setting"><option value="5">5 frases</option><option value="10" selected>10 frases</option><option value="20">20 frases</option><option value="0">Todas</option></select></label>
           <label>Ordem<select id="rf191HfOrder" class="setting"><option value="random" selected>🔀 Aleatória</option><option value="hard">⚠️ Mais difíceis primeiro</option><option value="continue">▶ Continuar de onde parei</option></select></label>
