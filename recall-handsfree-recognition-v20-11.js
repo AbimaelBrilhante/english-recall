@@ -53,6 +53,11 @@
     }
     return out;
   }
+  function latestFirst(cards){
+    return cards.map((card,i)=>({card,i}))
+      .sort((a,b)=>(Number(b.card.created)||0)-(Number(a.card.created)||0)||b.i-a.i)
+      .map(x=>x.card);
+  }
   function sourceCards(deckId, source, tag){
     const all = allCards(deckId);
     if (source === 'weak') {
@@ -73,6 +78,7 @@
       }
       return out;
     }
+    if (source === 'latest') return latestFirst(all);
     if (source === 'favorites') return all.filter(c => c.favorite);
     if (source === 'tag') {
       const q = String(tag || '').trim().toLowerCase();
@@ -92,10 +98,11 @@
   function cursorKey(deckId, source){ return `${deckId}|${source}`; }
   function buildQueue(deckId, source, tag, order, size){
     let cards = sourceCards(deckId, source, tag);
+    if(source === 'latest' && size > 0) cards = cards.slice(0,size);
     if (order === 'random') cards = shuffle(cards);
     else if (order === 'hard') cards = [...cards].sort((a,b) => difficultyScore(b,deckId)-difficultyScore(a,deckId) || Number(a.created||0)-Number(b.created||0));
     else {
-      cards = [...cards].sort((a,b) => Number(a.created||0)-Number(b.created||0));
+      cards = source === 'latest' ? latestFirst(cards) : [...cards].sort((a,b) => Number(a.created||0)-Number(b.created||0));
       const p = loadPrefs(), n = Number(p.cursors?.[cursorKey(deckId,source)] || 0);
       if (cards.length) {
         const k = ((n % cards.length) + cards.length) % cards.length;
