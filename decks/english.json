@@ -1726,6 +1726,18 @@
       "front": "As a result, we saved around thirty hours per month and allowed analysts to focus on more important tasks.",
       "back": "Como resultado, economizamos cerca de trinta horas por mês e permitimos que os analistas se concentrassem em tarefas mais importantes.",
       "initial_due_days": 0
+    },
+    {
+      "id": "en-288",
+      "front": "Before starting a project, I meet with stakeholders to understand their core objectives.",
+      "back": "Antes de iniciar um projeto, eu me reúno com as partes interessadas para entender seus principais objetivos.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "en-289",
+      "front": "Based on their requirements, I design and build the dashboards to support business decisions.",
+      "back": "Com base nos requisitos deles, eu projeto e construo os dashboards para apoiar as decisões de negócio.",
+      "initial_due_days": 0
     }
   ]
 }
