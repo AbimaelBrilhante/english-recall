@@ -1258,6 +1258,24 @@
       "front": "Es gibt viele Restaurants hier.",
       "back": "Há muitos restaurantes aqui.",
       "initial_due_days": 0
+    },
+    {
+      "id": "de-211",
+      "front": "Ich trinke Kaffee.",
+      "back": "Eu bebo café.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-212",
+      "front": "Ich trinke gern Kaffee.",
+      "back": "Eu gosto de beber café.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-213",
+      "front": "Ich trinke am Freitag um acht Uhr Wasser.",
+      "back": "Eu bebo água na sexta-feira às oito horas.",
+      "initial_due_days": 0
     }
   ]
 }
