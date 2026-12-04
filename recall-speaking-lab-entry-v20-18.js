@@ -9,7 +9,7 @@ function style(){
 function mount(){
   style();
   const home=document.getElementById('rv20Home');
-  if(!home||document.getElementById('slProdEntry'))return;
+  if(!home||document.getElementById('slProdEntry')||document.getElementById('rv20TrainingAnchor'))return;
   const title=[...home.querySelectorAll('.rv20-section-title')].find(x=>(x.textContent||'').includes('Ações rápidas'));
   if(!title)return;
   const e=document.createElement('section');e.id='slProdEntry';e.className='sl-prod-entry';
