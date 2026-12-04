@@ -43,7 +43,7 @@ function mount(){
  const home=$('rv20Home');if(!home||$('focusEntry'))return;
  const b=document.createElement('button');b.type='button';b.id='focusEntry';b.className='focus-entry';
  b.innerHTML='<strong>Revisão direcionada</strong><span>Palavras, expressões e construção oral · English</span><span class="focus-arrow" aria-hidden="true">›</span>';
- b.onclick=()=>open();const anchor=[...home.querySelectorAll('.rv20-section-title')].find(x=>x.textContent.includes('Ações rápidas'));if(anchor)anchor.before(b);else home.append(b);
+ b.onclick=()=>open();const anchor=[...home.querySelectorAll('.rv20-section-title')].find(x=>x.textContent.includes('Ações rápidas'));const slot=$('rv20TrainingAnchor');if(slot)slot.prepend(b);else if(anchor)anchor.before(b);else home.append(b);
 }
 function open(){document.body.classList.remove('rv20-home-active');core.showView('focus');renderSetup();window.scrollTo(0,0)}
 function speak(t){try{core.speakText(t,'en',1)}catch{$('focusMsg').textContent='Áudio indisponível; leia a frase em voz alta.'}}
