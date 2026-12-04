@@ -248,9 +248,9 @@
     const id='view-rv20-'+name;
     let v=document.getElementById(id);
     if(!v){v=document.createElement('section');v.id=id;v.className='view';document.querySelector('main.app').appendChild(v)}
-    const head='<div class="section"><div class="rv20-page-head"><h2>'+({sessions:'Sessões',progress:'Progresso',more:'Mais opções'}[name])+'</h2><button type="button" id="rv20Back" class="secondary-btn">Voltar</button></div>';
+    const head='<div class="section"><div class="rv20-page-head"><h2>'+({sessions:'Sessões',progress:'Progresso',more:'Mais opções'}[name])+'</h2><button type="button" id="rv20Back-'+name+'" class="secondary-btn">Voltar</button></div>';
     if(name==='sessions'){
-      v.innerHTML=head+'<p>Escolha uma modalidade de treinamento complementar.</p><div class="rv20-menu-list"><button id="rv20Custom">Sessão personalizada / revisão livre</button><button id="rv20Hands">Hands-free</button></div><p id="rv20PanelMsg" role="status"></p></div>';
+      v.innerHTML=head+'<p>Escolha uma modalidade de treinamento complementar.</p><div class="rv20-menu-list"><button id="rv20Custom">Sessão personalizada / revisão livre</button><button id="rv20Hands">Hands-free</button></div><p id="rv20PanelMsg-'+name+'" role="status"></p></div>';
       document.getElementById('rv20Custom').onclick=()=>{if(!clickOriginal('rf3SessionBtn'))core.showView('rf3-session')};
       document.getElementById('rv20Hands').onclick=()=>{core.showView('rf3-session');setTimeout(()=>clickOriginal('rf191HandsSessionBtn'),40)};
     }else if(name==='progress'){
@@ -280,14 +280,14 @@
       document.getElementById('rv20FullProgress').onclick=()=>{if(!clickOriginal('rf18ProgressBtn'))core.showView('rf18-progress')};
       document.getElementById('rv20Errors').onclick=()=>{if(!clickOriginal('rf199RecentErrors'))core.showView('rf199-errors')};
     }else{
-      v.innerHTML=head+'<div class="rv20-menu-list"><button id="rv20Health">Saúde do deck</button><button id="rv20Notifications">Notificações</button><button id="rv20Backup">Diagnóstico e backup</button><button id="rv20Settings">Configurações</button><button id="rv20Speaking">Speaking Lab</button></div><p id="rv20PanelMsg" role="status"></p></div>';
+      v.innerHTML=head+'<div class="rv20-menu-list"><button id="rv20Health">Saúde do deck</button><button id="rv20Notifications">Notificações</button><button id="rv20Backup">Diagnóstico e backup</button><button id="rv20Settings">Configurações</button><button id="rv20Speaking">Speaking Lab</button></div><p id="rv20PanelMsg-'+name+'" role="status"></p></div>';
       document.getElementById('rv20Health').onclick=()=>{if(!clickOriginal('rf2HealthBtn'))core.showView('rf2-health')};
       document.getElementById('rv20Notifications').onclick=()=>{core.showView('settings');document.getElementById('recallPushPanel')?.scrollIntoView({behavior:'smooth',block:'start'})};
-      document.getElementById('rv20Backup').onclick=()=>{if(!clickOriginal('rsdOpen'))document.getElementById('rv20PanelMsg').textContent='Diagnóstico ainda indisponível.'};
+      document.getElementById('rv20Backup').onclick=()=>{if(!clickOriginal('rsdOpen'))document.getElementById('rv20PanelMsg-'+name).textContent='Diagnóstico ainda indisponível.'};
       document.getElementById('rv20Settings').onclick=()=>core.showView('settings');
       document.getElementById('rv20Speaking').onclick=()=>{location.href='./speaking-lab.html'};
     }
-    document.getElementById('rv20Back').onclick=()=>{core.showView('decks');window.scrollTo(0,0)};
+    document.getElementById('rv20Back-'+name).onclick=()=>{core.showView('decks');window.scrollTo(0,0)};
     document.body.classList.remove('rv20-home-active');core.showView('rv20-'+name);window.scrollTo(0,0);
   }
   function bind(){
