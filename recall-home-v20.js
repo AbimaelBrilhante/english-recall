@@ -153,49 +153,25 @@
         '<button data-rv20-continue="'+id+'" class="continue" aria-label="Continuar '+esc(cfg.name)+'">▶</button>'+
       '</div>'+
       '<div class="rv20-progress-mini"><div class="rv20-progress-label"><span>Ritmo diário</span><b>'+g.done+' / '+g.daily+' cards</b></div><div class="rv20-track"><div class="rv20-fill" style="width:'+g.pct+'%"></div></div></div>'+
-    '</article>';
+    '<button type="button" class="rv20-zero-direct" data-rv20-zero-direct="'+id+'">⚡ Zerar deck até 21h · '+pendingToday(id)+'</button>'+ '</article>';
   }
 
   function renderHome(){
     ensureBrand();
     const root=ensureRoot();
     if(!root)return;
-    const qEn=queue('en'),qDe=queue('de'),fEn=forecastFor('en'),fDe=forecastFor('de');
-    const errors=lastErrors();
     root.innerHTML=
-      '<div class="rv20-section-title"><b>▱ Meus Decks em Foco</b><span>'+(pendingToday('en')+pendingToday('de'))+' pendentes hoje</span></div>'+
+      '<div class="rv20-section-title"><b>Meus decks</b><span>'+(pendingToday('en')+pendingToday('de'))+' pendentes hoje</span></div>'+
       '<section class="rv20-deck-grid">'+deckHtml('en')+deckHtml('de')+'</section>'+
-      '<div class="rv20-section-title"><b>▥ Metas e fila</b><span>Hoje</span></div>'+
-      '<section class="rv20-grid2">'+
-        '<div class="rv20-panel"><h3>▥ Metas de estudo</h3>'+
-          ['en','de'].map(id=>{const g=goal(id);return '<div class="rv20-goal-row '+id+'"><div class="rv20-goal-head"><b>'+DECKS[id].flag+' '+esc(DECKS[id].name)+'</b><span>'+g.pct+'%</span></div><div class="rv20-track"><div class="rv20-fill" style="width:'+g.pct+'%"></div></div></div>';}).join('')+
-        '</div>'+
-        '<div class="rv20-panel"><h3>⟳ Novas x revisões</h3><div class="rv20-queue">'+
-          '<div class="rv20-qbox"><b>'+DECKS.en.flag+' '+qEn.reviews+'</b><span>revisões hoje</span></div><div class="rv20-qbox"><b>'+qEn.used+'/'+qEn.limit+'</b><span>novas English</span></div>'+
-          '<div class="rv20-qbox"><b>'+DECKS.de.flag+' '+qDe.reviews+'</b><span>revisões hoje</span></div><div class="rv20-qbox"><b>'+qDe.used+'/'+qDe.limit+'</b><span>novas Deutsch</span></div>'+
-        '</div></div>'+
-      '</section>'+
-      '<div class="rv20-section-title"><b>◫ Diagnóstico rápido</b><span>atualizado pelo histórico</span></div>'+
-      '<section class="rv20-grid2">'+
-        '<div class="rv20-panel"><h3>⌁ Previsão de Carga</h3><div class="rv20-forecast">'+
-          '<div class="rv20-fc"><b>'+(fEn.today+fDe.today)+'</b><span>hoje</span></div>'+
-          '<div class="rv20-fc"><b>'+(fEn.tomorrow+fDe.tomorrow)+'</b><span>amanhã</span></div>'+
-          '<div class="rv20-fc"><b>'+(fEn.seven+fDe.seven)+'</b><span>7 dias</span></div>'+
-        '</div><div class="rv20-note">Janela de estudo: 08h–21h.</div></div>'+
-        '<div class="rv20-panel"><h3>⚠ Últimos erros</h3><div class="rv20-errors">'+
-          (errors.length?errors.map(x=>'<div class="rv20-error"><i>'+(x.rating==='again'?'●':'◐')+'</i><span>'+esc(x.text)+'</span><small>'+ago(x.ts)+'</small></div>').join(''):'<div class="rv20-note">Nenhum erro recente.</div>')+
-        '</div><button id="rv20Errors" class="rv20-errors-btn">Revisar últimos erros →</button></div>'+
-      '</section>'+
-      '<div class="rv20-section-title"><b>⚡ Ações rápidas</b><span>ferramentas atuais</span></div>'+
+      '<div class="rv20-section-title"><b>Treinamento complementar</b></div>'+
+      '<div id="rv20TrainingAnchor"></div>'+
+      '<button type="button" id="rv20Session" class="rv20-training-card"><strong>Sessões</strong><span>Hands-free, revisão livre e sessões personalizadas</span><i aria-hidden="true">›</i></button>'+
+      '<div class="rv20-section-title"><b>Ações rápidas</b></div>'+
       '<section class="rv20-panel"><div class="rv20-quick">'+
-        '<button id="rv20Zero"><span>⚡</span>Zerar decks</button>'+
-        '<button id="rv20Hands"><span>🎧</span>Hands-free</button>'+
-        '<button id="rv20Session"><span>▣</span>Sessão</button>'+
-        '<button id="rv20Progress"><span>📈</span>Progresso</button>'+
-        '<button id="rv20Health"><span>🩺</span>Saúde</button>'+
-        '<button id="rv20Sync"><span>↻</span>Sincronizar</button>'+ 
-        '<button id="rv20Notifications"><span>🔔</span>Notificações</button>'+
-      '</div><div id="rv20Msg" class="rv20-note"></div></section>';
+        '<button id="rv20Progress"><span>↗</span>Progresso</button>'+
+        '<button id="rv20Sync"><span>↻</span>Sincronizar</button>'+
+        '<button id="rv20More"><span>⋯</span>Mais opções</button>'+
+      '</div><div id="rv20Msg" class="rv20-note" role="status"></div></section>';
     bind();
   }
 
@@ -268,51 +244,66 @@
     });
   }
 
+  function openPanel(name){
+    const id='view-rv20-'+name;
+    let v=document.getElementById(id);
+    if(!v){v=document.createElement('section');v.id=id;v.className='view';document.querySelector('main.app').appendChild(v)}
+    const head='<div class="section"><div class="rv20-page-head"><h2>'+({sessions:'Sessões',progress:'Progresso',more:'Mais opções'}[name])+'</h2><button type="button" id="rv20Back" class="secondary-btn">Voltar</button></div>';
+    if(name==='sessions'){
+      v.innerHTML=head+'<p>Escolha uma modalidade de treinamento complementar.</p><div class="rv20-menu-list"><button id="rv20Custom">Sessão personalizada / revisão livre</button><button id="rv20Hands">Hands-free</button></div><p id="rv20PanelMsg" role="status"></p></div>';
+      document.getElementById('rv20Custom').onclick=()=>{if(!clickOriginal('rf3SessionBtn'))core.showView('rf3-session')};
+      document.getElementById('rv20Hands').onclick=()=>{core.showView('rf3-session');setTimeout(()=>clickOriginal('rf191HandsSessionBtn'),40)};
+    }else if(name==='progress'){
+      const qEn=queue('en'),qDe=queue('de'),fEn=forecastFor('en'),fDe=forecastFor('de'),errors=lastErrors();
+      v.innerHTML=head+'<div class="rv20-menu-list"><button id="rv20FullProgress">Ver indicadores e gráficos</button></div>'+
+      '<div class="rv20-section-title"><b>▥ Metas e fila</b><span>Hoje</span></div>'+
+      '<section class="rv20-grid2">'+
+        '<div class="rv20-panel"><h3>▥ Metas de estudo</h3>'+
+          ['en','de'].map(id=>{const g=goal(id);return '<div class="rv20-goal-row '+id+'"><div class="rv20-goal-head"><b>'+DECKS[id].flag+' '+esc(DECKS[id].name)+'</b><span>'+g.pct+'%</span></div><div class="rv20-track"><div class="rv20-fill" style="width:'+g.pct+'%"></div></div></div>';}).join('')+
+        '</div>'+
+        '<div class="rv20-panel"><h3>⟳ Novas x revisões</h3><div class="rv20-queue">'+
+          '<div class="rv20-qbox"><b>'+DECKS.en.flag+' '+qEn.reviews+'</b><span>revisões hoje</span></div><div class="rv20-qbox"><b>'+qEn.used+'/'+qEn.limit+'</b><span>novas English</span></div>'+
+          '<div class="rv20-qbox"><b>'+DECKS.de.flag+' '+qDe.reviews+'</b><span>revisões hoje</span></div><div class="rv20-qbox"><b>'+qDe.used+'/'+qDe.limit+'</b><span>novas Deutsch</span></div>'+
+        '</div></div>'+
+      '</section>'+
+      '<div class="rv20-section-title"><b>◫ Diagnóstico rápido</b><span>atualizado pelo histórico</span></div>'+
+      '<section class="rv20-grid2">'+
+        '<div class="rv20-panel"><h3>⌁ Previsão de Carga</h3><div class="rv20-forecast">'+
+          '<div class="rv20-fc"><b>'+(fEn.today+fDe.today)+'</b><span>hoje</span></div>'+
+          '<div class="rv20-fc"><b>'+(fEn.tomorrow+fDe.tomorrow)+'</b><span>amanhã</span></div>'+
+          '<div class="rv20-fc"><b>'+(fEn.seven+fDe.seven)+'</b><span>7 dias</span></div>'+
+        '</div><div class="rv20-note">Janela de estudo: 08h–21h.</div></div>'+
+        '<div class="rv20-panel"><h3>⚠ Últimos erros</h3><div class="rv20-errors">'+
+          (errors.length?errors.map(x=>'<div class="rv20-error"><i>'+(x.rating==='again'?'●':'◐')+'</i><span>'+esc(x.text)+'</span><small>'+ago(x.ts)+'</small></div>').join(''):'<div class="rv20-note">Nenhum erro recente.</div>')+
+        '</div><button id="rv20Errors" class="rv20-errors-btn">Revisar últimos erros →</button></div>'+
+      '</section>'+'</div>';
+      document.getElementById('rv20FullProgress').onclick=()=>{if(!clickOriginal('rf18ProgressBtn'))core.showView('rf18-progress')};
+      document.getElementById('rv20Errors').onclick=()=>{if(!clickOriginal('rf199RecentErrors'))core.showView('rf199-errors')};
+    }else{
+      v.innerHTML=head+'<div class="rv20-menu-list"><button id="rv20Health">Saúde do deck</button><button id="rv20Notifications">Notificações</button><button id="rv20Backup">Diagnóstico e backup</button><button id="rv20Settings">Configurações</button><button id="rv20Speaking">Speaking Lab</button></div><p id="rv20PanelMsg" role="status"></p></div>';
+      document.getElementById('rv20Health').onclick=()=>{if(!clickOriginal('rf2HealthBtn'))core.showView('rf2-health')};
+      document.getElementById('rv20Notifications').onclick=()=>{core.showView('settings');document.getElementById('recallPushPanel')?.scrollIntoView({behavior:'smooth',block:'start'})};
+      document.getElementById('rv20Backup').onclick=()=>{if(!clickOriginal('rsdOpen'))document.getElementById('rv20PanelMsg').textContent='Diagnóstico ainda indisponível.'};
+      document.getElementById('rv20Settings').onclick=()=>core.showView('settings');
+      document.getElementById('rv20Speaking').onclick=()=>{location.href='./speaking-lab.html'};
+    }
+    document.getElementById('rv20Back').onclick=()=>{core.showView('decks');window.scrollTo(0,0)};
+    document.body.classList.remove('rv20-home-active');core.showView('rv20-'+name);window.scrollTo(0,0);
+  }
   function bind(){
     bindDeckDelegation();
-    document.getElementById('rv20Errors').onclick=()=>{ if(!clickOriginal('rf199RecentErrors')) core.showView('rf199-errors'); };
-    document.getElementById('rv20Zero').onclick=()=>{
-      const en=pendingToday('en'),de=pendingToday('de');
-      const box=document.getElementById('rv20Msg');
-      if(!box)return;
-      if(!en&&!de){
-        box.textContent='Nenhum card previsto até 21h para zerar.';
-        return;
-      }
-      box.innerHTML='<div class="rv20-zero-chooser"><span>Qual deck você quer zerar?</span><div>'+
-        '<button data-rv20-zero="en" '+(!en?'disabled':'')+'>🇺🇸 English · '+en+'</button>'+
-        '<button data-rv20-zero="de" '+(!de?'disabled':'')+'>🇩🇪 Deutsch · '+de+'</button>'+
-        '</div><small>Inclui os cards previstos até 21h.</small></div>';
-      box.querySelectorAll('[data-rv20-zero]').forEach(btn=>btn.onclick=()=>{
-        const id=btn.dataset.rv20Zero;
-        state().settings.selectedDeck=id;
-        core.save();
-        if(!clickOriginal(id==='de'?'rf199ZeroDe':'rf199ZeroEn')) message('Abra novamente a Home e tente de novo.');
-      });
-    };
-    document.getElementById('rv20Hands').onclick=()=>{
-      core.showView('rf3-session');
-      setTimeout(()=>{ if(!clickOriginal('rf191HandsSessionBtn')) message('Hands-free disponível dentro de Sessão.'); },40);
-    };
-    document.getElementById('rv20Session').onclick=()=>{ if(!clickOriginal('rf3SessionBtn')) core.showView('rf3-session'); };
-    document.getElementById('rv20Progress').onclick=()=>{ if(!clickOriginal('rf18ProgressBtn')) core.showView('rf18-progress'); };
-    document.getElementById('rv20Health').onclick=()=>{ if(!clickOriginal('rf2HealthBtn')) core.showView('rf2-health'); };
-    document.getElementById('rv20Notifications').onclick=()=>{
-      core.showView('settings');
-      const panel=document.getElementById('recallPushPanel');
-      if(panel){
-        panel.scrollIntoView({behavior:'smooth',block:'start'});
-      }else{
-        document.getElementById('view-settings')?.scrollIntoView({behavior:'smooth',block:'start'});
-      }
-    };
+    document.getElementById('rv20Session').onclick=()=>openPanel('sessions');
+    document.getElementById('rv20Progress').onclick=()=>openPanel('progress');
+    document.getElementById('rv20More').onclick=()=>openPanel('more');
     document.getElementById('rv20Sync').onclick=async()=>{
-      const b=document.getElementById('rv20Sync'); if(b)b.disabled=true;
-      const ok=await core.syncAll(true);
-      if(b)b.disabled=false;
-      message(ok?'Sincronização concluída.':'Não foi possível sincronizar agora.');
-      renderHome();
+      const b=document.getElementById('rv20Sync');if(b)b.disabled=true;
+      try{const ok=await core.syncAll(true);renderHome();message(ok?'Sincronização concluída.':'Não foi possível sincronizar agora.')}catch{message('Não foi possível sincronizar agora.')}finally{const current=document.getElementById('rv20Sync');if(current)current.disabled=false}
     };
+    ensureRoot().querySelectorAll('[data-rv20-zero-direct]').forEach(btn=>btn.onclick=()=>{
+      const id=btn.dataset.rv20ZeroDirect;
+      if(!pendingToday(id)){message(DECKS[id].name+': nada mais previsto até 21h.');return}
+      if(!clickOriginal(id==='de'?'rf199ZeroDe':'rf199ZeroEn'))message('Sessão indisponível. Tente novamente.');
+    });
   }
 
   function homeActive(){
