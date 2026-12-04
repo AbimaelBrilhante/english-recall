@@ -197,7 +197,7 @@
       host.insertBefore(b,host.firstChild);
     }
     const quick=document.querySelector('#rv20Home .rv20-quick');
-    if(quick&&!$('rsdHomeBtn')){
+    if(quick&&!$('rsdHomeBtn')&&!$('rv20More')){
       const b=document.createElement('button');b.type='button';b.id='rsdHomeBtn';
       b.innerHTML='<span aria-hidden="true">🛟</span>Diagnóstico e backup';
       b.addEventListener('click',open);quick.appendChild(b);
