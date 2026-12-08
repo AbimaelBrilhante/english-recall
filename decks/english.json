@@ -1738,6 +1738,18 @@
       "front": "Based on their requirements, I design and build the dashboards to support business decisions.",
       "back": "Com base nos requisitos deles, eu projeto e construo os dashboards para apoiar as decisões de negócio.",
       "initial_due_days": 0
+    },
+    {
+      "id": "en-290",
+      "front": "Query History provides useful information about query performance.",
+      "back": "O Query History fornece informações úteis sobre o desempenho das consultas.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "en-291",
+      "front": "I would use Query Profile to identify potential bottlenecks.",
+      "back": "Eu usaria o Query Profile para identificar possíveis gargalos.",
+      "initial_due_days": 0
     }
   ]
 }
