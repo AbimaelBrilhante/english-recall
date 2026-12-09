@@ -1276,6 +1276,36 @@
       "front": "Ich trinke am Freitag um acht Uhr Wasser.",
       "back": "Eu bebo água na sexta-feira às oito horas.",
       "initial_due_days": 0
+    },
+    {
+      "id": "de-214",
+      "front": "Gehst du gern in Clubs?",
+      "back": "Você gosta de ir a baladas?",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-215",
+      "front": "Ich gehe lieber in Bars.",
+      "back": "Eu prefiro ir a bares.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-216",
+      "front": "Ich trinke lieber Kaffee.",
+      "back": "Eu prefiro tomar café.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-217",
+      "front": "Gehen wir in ein Café!",
+      "back": "Vamos a um café!",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-218",
+      "front": "Gehen wir ins Kino!",
+      "back": "Vamos ao cinema!",
+      "initial_due_days": 0
     }
   ]
 }
