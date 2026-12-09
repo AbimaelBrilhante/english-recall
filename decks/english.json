@@ -1750,6 +1750,18 @@
       "front": "I would use Query Profile to identify potential bottlenecks.",
       "back": "Eu usaria o Query Profile para identificar possíveis gargalos.",
       "initial_due_days": 0
+    },
+    {
+      "id": "en-292",
+      "front": "Snowflake checks the metadata to identify relevant micro-partitions.",
+      "back": "O Snowflake verifica os metadados para identificar as micropartições relevantes.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "en-293",
+      "front": "Clustering keys help organize data based on specific columns.",
+      "back": "As chaves de clustering ajudam a organizar os dados com base em colunas específicas.",
+      "initial_due_days": 0
     }
   ]
 }
