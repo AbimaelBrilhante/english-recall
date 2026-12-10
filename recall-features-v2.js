@@ -8,7 +8,7 @@
   const AUDIO_KEY = 'recallAudioHealthV2';
   const LAST_AUDIO_KEY = 'recallLastAudioScanV2';
   const LAST_SYNC_KEY = 'recallLastSyncV2';
-  const DEFAULT_LIMITS = { en: 10, de: 5 };
+  const DEFAULT_LIMITS = { en: 10, de: 3 };
   const DAY = core.DAY;
   const DECKS = core.DECKS;
   const $ = core.$;
@@ -24,7 +24,7 @@
     if (!Number.isFinite(Number(s.settings.power.dailyGoal)) || Number(s.settings.power.dailyGoal) < 1) s.settings.power.dailyGoal = 20;
     for (const id of Object.keys(DECKS)) {
       const v = Number(s.settings.newCardLimits[id]);
-      s.settings.newCardLimits[id] = Number.isFinite(v) && v >= 0 ? Math.round(v) : DEFAULT_LIMITS[id];
+      s.settings.newCardLimits[id] = id==='de' ? 3 : (Number.isFinite(v) && v >= 0 ? Math.round(v) : DEFAULT_LIMITS[id]);
       for (const card of (s.cards[id] || [])) {
         if (typeof card.favorite !== 'boolean') card.favorite = false;
         if (typeof card.suspended !== 'boolean') card.suspended = false;
@@ -55,16 +55,83 @@
   function reps(card){ return Number(card.schedules?.recognition?.reps||0)+Number(card.schedules?.production?.reps||0); }
   function unseen(card){ return !card.introducedDay && reps(card)===0; }
   function introducedToday(deckId){ const today=core.dayKey();return (state().cards[deckId]||[]).filter(c=>c.introducedDay===today).length; }
-  function newLimit(deckId){ return Number(state().settings.newCardLimits[deckId] ?? DEFAULT_LIMITS[deckId]); }
+  function newLimit(deckId){ return deckId==='de' ? 3 : Number(state().settings.newCardLimits[deckId] ?? DEFAULT_LIMITS[deckId]); }
+  // Match inflected lexical verbs before broader everyday topics.
+  const germanGroups = [
+    ['arbeiten',/\b(arbeite|arbeitest|arbeitet|arbeiten|gearbeitet)\b/i],
+    ['schlafen',/\b(schlafe|schläfst|schläft|schlafen|geschlafen)\b/i],
+    ['trinken',/\b(trinke|trinkst|trinkt|trinken|getrunken)\b/i],
+    ['essen',/\b(esse|isst|esst|essen|gegessen)\b/i],
+    ['sprechen',/\b(spreche|sprichst|spricht|sprechen|gesprochen)\b/i],
+    ['lernen',/\b(lerne|lernst|lernt|lernen|gelernt)\b/i],
+    ['kaufen',/\b(kaufe|kaufst|kauft|kaufen|gekauft)\b/i],
+    ['fahren',/\b(fahre|fährst|fährt|fahren|gefahren)\b/i],
+    ['gehen',/\b(gehe|gehst|geht|gehen|gegangen)\b/i],
+    ['kommen',/\b(komme|kommst|kommt|kommen|gekommen)\b/i],
+    ['suchen',/\b(suche|suchst|sucht|suchen|gesucht)\b/i],
+    ['brauchen',/\b(brauche|brauchst|braucht|brauchen)\b/i],
+    ['machen',/\b(mache|machst|macht|machen|gemacht)\b/i],
+    ['verstehen',/\b(verstehe|verstehst|versteht|verstehen|verstanden)\b/i],
+    ['wohnen',/\b(wohne|wohnst|wohnt|wohnen)\b/i],
+    ['helfen',/\b(helfe|hilfst|hilft|helfen)\b/i],
+    ['mögen',/\b(mag|magst|mögen|mögt)\b/i],
+    ['nehmen',/\b(nehme|nimmst|nimmt|nehmen)\b/i],
+    ['geben',/\b(gebe|gibst|gibt|geben)\b/i],
+    ['sehen',/\b(sehe|siehst|sieht|sehen)\b/i],
+    ['finden',/\b(finde|findest|findet|finden)\b/i],
+    ['heißen',/\b(heiße|heißt|heißen)\b/i],
+    ['wissen',/\b(weiß|weißt|wissen)\b/i],
+    ['kosten',/\b(koste|kostet|kosten)\b/i],
+    ['anrufen',/\b(rufe|rufst|ruft)\b.*\ban\b/i],
+    ['aufstehen',/\b(stehe|stehst|steht)\b.*\bauf\b/i],
+    ['passen',/\b(passe|passt|passen)\b/i],
+    ['haben',/\b(habe|hast|hat|haben|habt|hatte)\b/i],
+    ['sein',/\b(bin|bist|ist|sind|seid|war|waren)\b/i]
+  ];
+  const germanTopics=[
+    /\b(wohnung|miete|besichtigung)\b/i,
+    /\b(bus|bahnhof|fahrkarte|zug)\b/i,
+    /\b(kaffee|tee|brot|milch|wasser|pizza|hunger|supermarkt|restaurant)\b/i,
+    /\b(termin|dokumente|anmelden|konto|rechnung|geld|euro|bezahlen)\b/i,
+    /\b(krank|fieber|apotheke|kopfschmerzen|tochter|kita)\b/i,
+    /\b(morgen|gestern|heute|montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag|uhr)\b/i
+  ];
+  function germanKey(card){
+    const t=card.front||'';
+    return {verb:germanGroups.find(g=>g[1].test(t))?.[0],topics:germanTopics.map((r,i)=>r.test(t)?i:-1).filter(i=>i>=0)};
+  }
+  function germanBatch(fresh,remain){
+    const pool=[...new Map(fresh.map(x=>[x.card.id,x.card])).values()];
+    const today=core.dayKey();
+    const anchors=(state().cards.de||[]).filter(c=>c.introducedDay===today);
+    const keys=new Map([...pool,...anchors].map(c=>[c.id,germanKey(c)]));
+    const similarity=(a,b)=>{
+      const x=keys.get(a.id),y=keys.get(b.id);
+      return (x.verb&&x.verb===y.verb?100:0)+x.topics.filter(t=>y.topics.includes(t)).length*10;
+    };
+    const picked=[];
+    while(picked.length<remain&&pool.length){
+      const refs=[...anchors,...picked];
+      let best=0,score=-1;
+      for(let i=0;i<pool.length;i++){
+        const v=refs.length?refs.reduce((n,c)=>n+similarity(pool[i],c),0):pool.reduce((n,c)=>n+(c.id!==pool[i].id&&similarity(pool[i],c)>=100?1:0),0)>=2?100:0;
+        if(v>score){score=v;best=i;}
+      }
+      picked.push(pool.splice(best,1)[0]);
+    }
+    return picked.map(c=>c.id);
+  }
   function filteredCandidates(deckId=core.selectedDeck(), cutoff=Date.now(), mode=core.selectedMode(deckId)){
     const items=baseCandidates(deckId,cutoff,mode).filter(x=>!x.card.suspended);
     const reviews=items.filter(x=>!unseen(x.card));
     const fresh=items.filter(x=>unseen(x.card));
     let remain=Math.max(0,newLimit(deckId)-introducedToday(deckId));
     if(!remain)return reviews;
-    const allowed=new Set();
-    for(const item of fresh){if(allowed.size>=remain)break;allowed.add(item.card.id);}
-    return [...reviews,...fresh.filter(x=>allowed.has(x.card.id))];
+    const allowed=new Set(deckId==='de'?germanBatch(fresh,remain):[]);
+    if(deckId!=='de')for(const item of fresh){if(allowed.size>=remain)break;allowed.add(item.card.id);}
+    const selected=fresh.filter(x=>allowed.has(x.card.id));
+    if(deckId==='de'){const order=[...allowed];selected.sort((a,b)=>order.indexOf(a.card.id)-order.indexOf(b.card.id));}
+    return [...reviews,...selected];
   }
   core.setCandidateItems(filteredCandidates);
 
@@ -135,7 +202,7 @@
     ensureHome();const s=state(),goal=Number(s.settings.power.dailyGoal||20),done=core.todayStudyCount();
     const g=document.getElementById('rf2Goal');if(g)g.innerHTML=`<div class="rf2-head"><b>🎯 Meta diária</b><button id="rf2GoalEdit" class="rf2-topbtn" style="min-height:34px">${done}/${goal}</button></div><div class="rf2-track"><div class="rf2-fill" style="width:${Math.min(100,Math.round(done/goal*100))}%"></div></div>`;
     document.getElementById('rf2GoalEdit')?.addEventListener('click',()=>{const x=prompt('Quantas revisões por dia?',String(goal));if(x===null)return;s.settings.power.dailyGoal=Math.max(1,Math.min(500,Math.round(Number(x)||goal)));save();renderHome();});
-    const q=document.getElementById('rf2Queue');if(q){const e=queueStats('en'),d=queueStats('de');q.innerHTML=`<div class="rf2-head"><div><b>Novas x revisões</b><div class="rf2-muted">Revisões primeiro; novas respeitam o limite diário.</div></div></div><div class="rf2-grid"><button class="rf2-box" data-limit="en">🇺🇸 ${e.used}/${e.limit} novas<small>${e.reviews} revisões · ${e.available} liberadas${e.waiting?` · ${e.waiting} aguardando`:''}</small></button><button class="rf2-box" data-limit="de">🇩🇪 ${d.used}/${d.limit} novas<small>${d.reviews} revisões · ${d.available} liberadas${d.waiting?` · ${d.waiting} aguardando`:''}</small></button></div>`;q.querySelectorAll('[data-limit]').forEach(btn=>btn.onclick=()=>{const id=btn.dataset.limit,v=newLimit(id),x=prompt(`Quantas frases novas de ${DECKS[id].name} por dia?`,String(v));if(x===null)return;s.settings.newCardLimits[id]=Math.max(0,Math.min(100,Math.round(Number(x)||0)));save();core.clearCurrentItem();core.render();});}
+    const q=document.getElementById('rf2Queue');if(q){const e=queueStats('en'),d=queueStats('de');q.innerHTML=`<div class="rf2-head"><div><b>Novas x revisões</b><div class="rf2-muted">Revisões primeiro; novas respeitam o limite diário.</div></div></div><div class="rf2-grid"><button class="rf2-box" data-limit="en">🇺🇸 ${e.used}/${e.limit} novas<small>${e.reviews} revisões · ${e.available} liberadas${e.waiting?` · ${e.waiting} aguardando`:''}</small></button><button class="rf2-box" data-limit="de">🇩🇪 ${d.used}/${d.limit} novas<small>${d.reviews} revisões · ${d.available} liberadas${d.waiting?` · ${d.waiting} aguardando`:''}</small></button></div>`;q.querySelectorAll('[data-limit]').forEach(btn=>btn.onclick=()=>{const id=btn.dataset.limit;if(id==='de'){alert('Deutsch: máximo fixo de 3 frases novas por dia, agrupadas por verbo ou tema.');return;}const v=newLimit(id),x=prompt(`Quantas frases novas de ${DECKS[id].name} por dia?`,String(v));if(x===null)return;s.settings.newCardLimits[id]=Math.max(0,Math.min(100,Math.round(Number(x)||0)));save();core.clearCurrentItem();core.render();});}
   }
 
   function audioId(card,id){const x=card.remoteId||'';return new RegExp(`^${id}-\\d+$`).test(x)?x:null;}
