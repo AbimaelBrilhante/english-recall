@@ -598,6 +598,276 @@
       "front": "Ich kaufe Brot.",
       "back": "Eu compro pão.",
       "initial_due_days": 0
+    },
+    {
+      "id": "de-231",
+      "front": "Willst du schlafen?",
+      "back": "Você quer dormir?",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-232",
+      "front": "Musst du arbeiten?",
+      "back": "Você precisa trabalhar?",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-233",
+      "front": "Sprichst du Deutsch?",
+      "back": "Você fala alemão?",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-234",
+      "front": "Weißt du das?",
+      "back": "Você sabe disso?",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-235",
+      "front": "Brauchst du Hilfe?",
+      "back": "Você precisa de ajuda?",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-236",
+      "front": "Arbeitest du heute?",
+      "back": "Você trabalha hoje?",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-237",
+      "front": "Magst du Musik?",
+      "back": "Você gosta de música?",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-238",
+      "front": "Verstehst du mich?",
+      "back": "Você me entende?",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-239",
+      "front": "Siehst du das Auto?",
+      "back": "Você vê o carro?",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-240",
+      "front": "Gibst du mir das Geld?",
+      "back": "Você me dá o dinheiro?",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-241",
+      "front": "Kaufst du Brot?",
+      "back": "Você compra pão?",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-242",
+      "front": "Lernst du Deutsch?",
+      "back": "Você estuda alemão?",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-243",
+      "front": "Was tust du?",
+      "back": "O que você faz?",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-244",
+      "front": "Freust du dich?",
+      "back": "Você está contente?",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-245",
+      "front": "Trinkst du Wasser?",
+      "back": "Você bebe água?",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-246",
+      "front": "Liebst du Musik?",
+      "back": "Você ama música?",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-247",
+      "front": "Schläfst du gut?",
+      "back": "Você dorme bem?",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-248",
+      "front": "Ich bin nicht müde.",
+      "back": "Eu não estou cansado.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-249",
+      "front": "Ich komme heute nicht.",
+      "back": "Eu não venho hoje.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-250",
+      "front": "Ich mache keinen Sport.",
+      "back": "Eu não pratico esporte.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-251",
+      "front": "Ich will nicht schlafen.",
+      "back": "Eu não quero dormir.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-252",
+      "front": "Ich kann nicht kommen.",
+      "back": "Eu não posso vir.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-253",
+      "front": "Ich muss heute nicht arbeiten.",
+      "back": "Eu não preciso trabalhar hoje.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-254",
+      "front": "Ich spreche kein Englisch.",
+      "back": "Eu não falo inglês.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-255",
+      "front": "Ich brauche keine Hilfe.",
+      "back": "Eu não preciso de ajuda.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-256",
+      "front": "Ich arbeite heute nicht.",
+      "back": "Eu não trabalho hoje.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-257",
+      "front": "Ich mag keinen Kaffee.",
+      "back": "Eu não gosto de café.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-258",
+      "front": "Ich finde das nicht.",
+      "back": "Eu não encontro isso.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-259",
+      "front": "Ich sehe nichts.",
+      "back": "Eu não vejo nada.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-260",
+      "front": "Ich nehme keinen Kaffee.",
+      "back": "Eu não vou querer café.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-261",
+      "front": "Ich gebe dir kein Geld.",
+      "back": "Eu não te dou dinheiro.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-262",
+      "front": "Ich suche keine Wohnung.",
+      "back": "Eu não estou procurando um apartamento.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-263",
+      "front": "Ich kaufe kein Brot.",
+      "back": "Eu não compro pão.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-264",
+      "front": "Ich heiße nicht Peter.",
+      "back": "Eu não me chamo Peter.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-265",
+      "front": "Ich lerne heute nicht.",
+      "back": "Eu não estudo hoje.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-266",
+      "front": "Das tut nicht weh.",
+      "back": "Isso não dói.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-267",
+      "front": "Ich wohne nicht in Berlin.",
+      "back": "Eu não moro em Berlim.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-268",
+      "front": "Das kostet nichts.",
+      "back": "Isso não custa nada.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-269",
+      "front": "Ich freue mich nicht.",
+      "back": "Eu não estou contente.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-270",
+      "front": "Ich fahre heute nicht.",
+      "back": "Eu não vou de veículo hoje.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-271",
+      "front": "Ich trinke keinen Kaffee.",
+      "back": "Eu não bebo café.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-272",
+      "front": "Das passt nicht.",
+      "back": "Isso não serve.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-273",
+      "front": "Ich sage nichts.",
+      "back": "Eu não digo nada.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-274",
+      "front": "Ich liebe das nicht.",
+      "back": "Eu não amo isso.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-275",
+      "front": "Ich schlafe nicht gut.",
+      "back": "Eu não durmo bem.",
+      "initial_due_days": 0
     }
   ],
   "archived_ids": [
