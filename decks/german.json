@@ -1306,6 +1306,12 @@
       "front": "Gehen wir ins Kino!",
       "back": "Vamos ao cinema!",
       "initial_due_days": 0
+    },
+    {
+      "id": "de-219",
+      "front": "Ich habe Angst.",
+      "back": "Estou com medo.",
+      "initial_due_days": 0
     }
   ]
 }
