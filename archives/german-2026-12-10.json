@@ -1,0 +1,789 @@
+{
+  "schema_version": 1,
+  "deck_id": "de",
+  "name": "Deutsch",
+  "flag": "🇩🇪",
+  "lang": "de-DE",
+  "cards": [
+    {
+      "id": "de-001",
+      "front": "Hallo!",
+      "back": "Olá!",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-002",
+      "front": "Guten Morgen!",
+      "back": "Bom dia!",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-003",
+      "front": "Guten Tag!",
+      "back": "Boa tarde! / Bom dia!",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-004",
+      "front": "Guten Abend!",
+      "back": "Boa noite!",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-005",
+      "front": "Tschüss!",
+      "back": "Tchau!",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-012",
+      "front": "Danke.",
+      "back": "Obrigado.",
+      "initial_due_days": 1
+    },
+    {
+      "id": "de-013",
+      "front": "Bitte.",
+      "back": "Por favor. / De nada.",
+      "initial_due_days": 1
+    },
+    {
+      "id": "de-014",
+      "front": "Ja.",
+      "back": "Sim.",
+      "initial_due_days": 1
+    },
+    {
+      "id": "de-015",
+      "front": "Nein.",
+      "back": "Não.",
+      "initial_due_days": 1
+    },
+    {
+      "id": "de-016",
+      "front": "Ich komme aus Brasilien.",
+      "back": "Eu venho do Brasil.",
+      "initial_due_days": 1
+    },
+    {
+      "id": "de-017",
+      "front": "Ich wohne in Fortaleza.",
+      "back": "Eu moro em Fortaleza.",
+      "initial_due_days": 1
+    },
+    {
+      "id": "de-018",
+      "front": "Ich spreche Portugiesisch.",
+      "back": "Eu falo português.",
+      "initial_due_days": 1
+    },
+    {
+      "id": "de-020",
+      "front": "Ich verstehe.",
+      "back": "Eu entendo.",
+      "initial_due_days": 1
+    },
+    {
+      "id": "de-025",
+      "front": "Das ist gut.",
+      "back": "Isso é bom.",
+      "initial_due_days": 2
+    },
+    {
+      "id": "de-026",
+      "front": "Das ist schön.",
+      "back": "Isso é bonito.",
+      "initial_due_days": 2
+    },
+    {
+      "id": "de-028",
+      "front": "Entschuldigung.",
+      "back": "Desculpe. / Com licença.",
+      "initial_due_days": 2
+    },
+    {
+      "id": "de-034",
+      "front": "Ich bin Brasilianer.",
+      "back": "Eu sou brasileiro.",
+      "initial_due_days": 3
+    },
+    {
+      "id": "de-037",
+      "front": "Ich bin müde.",
+      "back": "Eu estou cansado.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-041",
+      "front": "Mir geht's gut, danke.",
+      "back": "Estou bem, obrigado.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-045",
+      "front": "Ich bin Datenanalyst.",
+      "back": "Eu sou analista de dados.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-046",
+      "front": "Welche Sprachen sprichst du?",
+      "back": "Quais idiomas você fala?",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-048",
+      "front": "Ich spreche ein bisschen Englisch.",
+      "back": "Eu falo um pouco de inglês.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-049",
+      "front": "Es tut mir leid.",
+      "back": "Sinto muito. / Desculpe.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-051",
+      "front": "Wo ist die Apotheke?",
+      "back": "Onde fica a farmácia?",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-052",
+      "front": "Der Bahnhof ist dort, rechts.",
+      "back": "A estação fica ali, à direita.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-053",
+      "front": "Das Hotel ist geradeaus.",
+      "back": "O hotel fica em frente / reto.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-054",
+      "front": "Ich verstehe nicht. Noch einmal, bitte.",
+      "back": "Eu não entendo. Mais uma vez, por favor.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-055",
+      "front": "Ich bin krank.",
+      "back": "Estou doente.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-056",
+      "front": "Du bist müde.",
+      "back": "Você está cansado.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-057",
+      "front": "Er ist krank.",
+      "back": "Ele está doente.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-058",
+      "front": "Sie ist müde.",
+      "back": "Ela está cansada.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-060",
+      "front": "Wir sind müde.",
+      "back": "Nós estamos cansados.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-061",
+      "front": "Ihr seid müde.",
+      "back": "Vocês estão cansados.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-062",
+      "front": "Sie sind müde.",
+      "back": "Eles / Elas estão cansados.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-064",
+      "front": "Uns geht's gut.",
+      "back": "Nós estamos bem.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-065",
+      "front": "Ich arbeite als Datenanalyst.",
+      "back": "Eu trabalho como analista de dados.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-066",
+      "front": "Ich arbeite bei Três Corações.",
+      "back": "Eu trabalho na Três Corações.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-067",
+      "front": "Was bist du von Beruf?",
+      "back": "Qual é a sua profissão?",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-068",
+      "front": "Bist du Datenanalyst?",
+      "back": "Você é analista de dados?",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-069",
+      "front": "Er kommt aus Deutschland.",
+      "back": "Ele vem da Alemanha.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-070",
+      "front": "Sie wohnt in Berlin.",
+      "back": "Ela mora em Berlim.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-071",
+      "front": "Er arbeitet in Deutschland.",
+      "back": "Ele trabalha na Alemanha.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-072",
+      "front": "Ich analysiere Daten.",
+      "back": "Eu analiso dados.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-073",
+      "front": "Ich erstelle Berichte.",
+      "back": "Eu crio relatórios.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-074",
+      "front": "Wir arbeiten mit Daten.",
+      "back": "Nós trabalhamos com dados.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-075",
+      "front": "Sie analysieren Daten.",
+      "back": "Eles / Elas analisam dados.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-076",
+      "front": "Wir erstellen Berichte.",
+      "back": "Nós criamos relatórios.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-077",
+      "front": "Sie kommt aus Polen.",
+      "back": "Ela vem da Polônia.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-078",
+      "front": "Sie kommen aus Polen.",
+      "back": "Eles / Elas vêm da Polônia.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-080",
+      "front": "Ich habe ein Kind.",
+      "back": "Eu tenho uma criança.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-081",
+      "front": "Ich habe zwei Bücher.",
+      "back": "Eu tenho dois livros.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-082",
+      "front": "Ich habe drei Äpfel.",
+      "back": "Eu tenho três maçãs.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-083",
+      "front": "Ich habe vier Euro.",
+      "back": "Eu tenho quatro euros.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-084",
+      "front": "Ich habe fünf Minuten.",
+      "back": "Eu tenho cinco minutos.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-085",
+      "front": "Ich habe sechs Fragen.",
+      "back": "Eu tenho seis perguntas.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-086",
+      "front": "Ich habe sieben Tage.",
+      "back": "Eu tenho sete dias.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-088",
+      "front": "Ich habe neun Bücher.",
+      "back": "Eu tenho nove livros.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-089",
+      "front": "Ich habe zehn Minuten.",
+      "back": "Eu tenho dez minutos.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-095",
+      "front": "Ich hätte gern ein Brot, bitte.",
+      "back": "Eu gostaria de um pão, por favor.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-098",
+      "front": "Ich brauche etwas gegen Halsschmerzen.",
+      "back": "Preciso de algo para dor de garganta.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-099",
+      "front": "Haben Sie etwas dafür?",
+      "back": "O senhor / a senhora tem algo para isso?",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-102",
+      "front": "Wohnen Sie auch hier?",
+      "back": "O senhor / a senhora também mora aqui?",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-104",
+      "front": "Ich habe elf Euro.",
+      "back": "Eu tenho onze euros.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-106",
+      "front": "Ich habe dreizehn Fragen.",
+      "back": "Eu tenho treze perguntas.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-107",
+      "front": "Ich habe vierzehn Euro.",
+      "back": "Eu tenho quatorze euros.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-108",
+      "front": "Ich habe fünfzehn Minuten.",
+      "back": "Eu tenho quinze minutos.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-109",
+      "front": "Ich habe sechzehn Bücher.",
+      "back": "Eu tenho dezesseis livros.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-110",
+      "front": "Ich habe siebzehn Euro.",
+      "back": "Eu tenho dezessete euros.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-111",
+      "front": "Ich habe achtzehn Minuten.",
+      "back": "Eu tenho dezoito minutos.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-112",
+      "front": "Ich habe neunzehn Fragen.",
+      "back": "Eu tenho dezenove perguntas.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-116",
+      "front": "Wo muss ich aussteigen?",
+      "back": "Onde eu tenho que descer?",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-118",
+      "front": "Haben Sie auch Brot?",
+      "back": "O senhor / a senhora também tem pão?",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-120",
+      "front": "Ich suche die Milch.",
+      "back": "Eu procuro o leite. / Estou procurando o leite.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-121",
+      "front": "Ich suche meine Schlüssel.",
+      "back": "Estou procurando minhas chaves.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-122",
+      "front": "Ich finde meine Schlüssel nicht.",
+      "back": "Não encontro minhas chaves.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-124",
+      "front": "Wie hoch ist die Kaution?",
+      "back": "Qual é o valor da caução?",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-125",
+      "front": "Wie hoch ist das Gehalt?",
+      "back": "Qual é o salário?",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-128",
+      "front": "Ich gehe gern spazieren.",
+      "back": "Eu gosto de passear a pé.",
+      "initial_due_days": 0
+    },
+    {
+      "front": "Ich lerne Deutsch am Montag.",
+      "back": "Eu estudo alemão na segunda-feira.",
+      "initial_due_days": 0,
+      "id": "de-131"
+    },
+    {
+      "front": "Ich suche am Mittwoch eine Wohnung.",
+      "back": "Eu procuro um apartamento na quarta-feira.",
+      "initial_due_days": 0,
+      "id": "de-133"
+    },
+    {
+      "front": "Ich bleibe am Sonntag zu Hause.",
+      "back": "Eu fico em casa no domingo.",
+      "initial_due_days": 0,
+      "id": "de-134"
+    },
+    {
+      "front": "Ich trinke am Freitag gern Kaffee.",
+      "back": "Eu gosto de tomar café na sexta-feira.",
+      "initial_due_days": 0,
+      "id": "de-136"
+    },
+    {
+      "front": "Suchst du am Mittwoch eine Wohnung?",
+      "back": "Você procura um apartamento na quarta-feira?",
+      "initial_due_days": 0,
+      "id": "de-137"
+    },
+    {
+      "front": "Die Wohnung ist noch frei.",
+      "back": "O apartamento ainda está disponível.",
+      "initial_due_days": 0,
+      "id": "de-140"
+    },
+    {
+      "front": "Am Freitag finde ich eine Wohnung.",
+      "back": "Na sexta-feira, encontro um apartamento.",
+      "initial_due_days": 0,
+      "id": "de-142"
+    },
+    {
+      "front": "Gut.",
+      "back": "Ótimo. / Bem.",
+      "initial_due_days": 0,
+      "id": "de-144"
+    },
+    {
+      "front": "Ich lerne Deutsch im November.",
+      "back": "Eu estudo alemão em novembro.",
+      "initial_due_days": 0,
+      "id": "de-145"
+    },
+    {
+      "front": "Ich suche eine Wohnung im Januar.",
+      "back": "Eu procuro um apartamento em janeiro.",
+      "initial_due_days": 0,
+      "id": "de-146"
+    },
+    {
+      "front": "Ich gehe zum Supermarkt im April.",
+      "back": "Eu vou ao supermercado em abril.",
+      "initial_due_days": 0,
+      "id": "de-147"
+    },
+    {
+      "front": "Ich lerne Deutsch am Montag im November.",
+      "back": "Eu estudo alemão na segunda-feira, em novembro.",
+      "initial_due_days": 0,
+      "id": "de-148"
+    },
+    {
+      "front": "Die Besichtigung ist im November.",
+      "back": "A visita ao apartamento é em novembro.",
+      "initial_due_days": 0,
+      "id": "de-149"
+    },
+    {
+      "id": "de-150",
+      "front": "Wie viel kostet ein Kaffee?",
+      "back": "Quanto custa um café?",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-151",
+      "front": "Ein Wasser kostet zwei Euro.",
+      "back": "Uma água custa dois euros.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-152",
+      "front": "Eine Apfelschorle kostet vier Euro.",
+      "back": "Uma Apfelschorle custa quatro euros.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-155",
+      "front": "Das ist ein Hut.",
+      "back": "Isto é um chapéu.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-156",
+      "front": "Das ist eine Uhr.",
+      "back": "Isto é um relógio.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-157",
+      "front": "Der Hut ist schön.",
+      "back": "O chapéu é bonito.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-158",
+      "front": "Die Uhr ist neu.",
+      "back": "O relógio é novo.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-159",
+      "front": "Ich habe einen Hut.",
+      "back": "Eu tenho um chapéu.",
+      "initial_due_days": 0
+    },
+    {
+      "front": "Ich habe eine Wohnung.",
+      "back": "Eu tenho um apartamento.",
+      "initial_due_days": 0,
+      "id": "de-160"
+    },
+    {
+      "front": "Ich habe eine Besichtigung im November.",
+      "back": "Eu tenho uma visita ao apartamento em novembro.",
+      "initial_due_days": 0,
+      "id": "de-161"
+    },
+    {
+      "front": "Ja, ich habe Zeit.",
+      "back": "Sim, eu tenho tempo.",
+      "initial_due_days": 0,
+      "id": "de-164"
+    },
+    {
+      "front": "Hast du eine Besichtigung?",
+      "back": "Você tem uma visita ao apartamento?",
+      "initial_due_days": 0,
+      "id": "de-165"
+    },
+    {
+      "front": "Ja, ich suche eine Wohnung.",
+      "back": "Sim, estou procurando um apartamento.",
+      "initial_due_days": 0,
+      "id": "de-167"
+    },
+    {
+      "front": "Ich habe eine Besichtigung im Januar.",
+      "back": "Eu tenho uma visita ao apartamento em janeiro.",
+      "initial_due_days": 0,
+      "id": "de-168"
+    },
+    {
+      "id": "de-170",
+      "front": "Ich habe Durst.",
+      "back": "Estou com sede.",
+      "initial_due_days": 0
+    },
+    {
+      "front": "Es ist acht Uhr.",
+      "back": "São oito horas.",
+      "initial_due_days": 0,
+      "id": "de-176"
+    },
+    {
+      "front": "Ich lerne Deutsch um acht Uhr.",
+      "back": "Eu estudo alemão às oito horas.",
+      "initial_due_days": 0,
+      "id": "de-177"
+    },
+    {
+      "front": "Die Besichtigung ist um zehn Uhr.",
+      "back": "A visita ao apartamento é às dez horas.",
+      "initial_due_days": 0,
+      "id": "de-178"
+    },
+    {
+      "front": "Am Freitag habe ich um acht Uhr Zeit.",
+      "back": "Na sexta-feira, eu tenho tempo às oito horas.",
+      "initial_due_days": 0,
+      "id": "de-179"
+    },
+    {
+      "front": "Um acht Uhr habe ich Zeit.",
+      "back": "Às oito horas, eu tenho tempo.",
+      "initial_due_days": 0,
+      "id": "de-180"
+    },
+    {
+      "front": "Um zehn Uhr.",
+      "back": "Às dez horas.",
+      "initial_due_days": 0,
+      "id": "de-181"
+    },
+    {
+      "front": "Hast du am Freitag um zehn Uhr Zeit?",
+      "back": "Você tem tempo na sexta-feira às dez horas?",
+      "initial_due_days": 0,
+      "id": "de-182"
+    },
+    {
+      "front": "Ja, ich habe am Freitag um zehn Uhr Zeit.",
+      "back": "Sim, eu tenho tempo na sexta-feira às dez horas.",
+      "initial_due_days": 0,
+      "id": "de-183"
+    },
+    {
+      "id": "de-186",
+      "front": "Ich fahre am Freitag um acht Uhr zum Bahnhof.",
+      "back": "Eu vou à estação na sexta-feira às oito horas.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-189",
+      "front": "Heute ist der 23. November.",
+      "back": "Hoje é 23 de novembro.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-191",
+      "front": "Die Besichtigung ist am 28. November um acht Uhr.",
+      "back": "A visita ao apartamento é no dia 28 de novembro às oito horas.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-193",
+      "front": "Guten Tag. Wann ist die Besichtigung?",
+      "back": "Boa tarde. Quando é a visita ao apartamento?",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-194",
+      "front": "Ich habe am 28. November Zeit. Passt das?",
+      "back": "Eu tenho tempo no dia 28 de novembro. Serve?",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-195",
+      "front": "Ich habe Bock auf Eis.",
+      "back": "Estou a fim de tomar sorvete.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-198",
+      "front": "Ich arbeite am Montag.",
+      "back": "Eu trabalho na segunda-feira.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-199",
+      "front": "Am Montag arbeite ich.",
+      "back": "Na segunda-feira, eu trabalho.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-201",
+      "front": "Heute lerne ich Deutsch.",
+      "back": "Hoje eu estudo alemão.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-206",
+      "front": "Der Hut kostet vierzehn Euro.",
+      "back": "O chapéu custa quatorze euros.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-207",
+      "front": "Eine Uhr kostet sechs Euro.",
+      "back": "Um relógio custa seis euros.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-208",
+      "front": "Das Handy ist neu.",
+      "back": "O celular é novo.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-211",
+      "front": "Ich trinke Kaffee.",
+      "back": "Eu bebo café.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-213",
+      "front": "Ich trinke am Freitag um acht Uhr Wasser.",
+      "back": "Eu bebo água na sexta-feira às oito horas.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-215",
+      "front": "Ich gehe lieber in Bars.",
+      "back": "Eu prefiro ir a bares.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-217",
+      "front": "Gehen wir in ein Café!",
+      "back": "Vamos a um café!",
+      "initial_due_days": 0
+    }
+  ]
+}
