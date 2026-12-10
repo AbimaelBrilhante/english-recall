@@ -868,6 +868,396 @@
       "front": "Ich schlafe nicht gut.",
       "back": "Eu não durmo bem.",
       "initial_due_days": 0
+    },
+    {
+      "id": "de-276",
+      "front": "Ich esse gern Brot.",
+      "back": "Eu gosto de comer pão.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-277",
+      "front": "Kann ich hier bezahlen?",
+      "back": "Posso pagar aqui?",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-278",
+      "front": "Ich möchte etwas fragen.",
+      "back": "Eu gostaria de perguntar algo.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-279",
+      "front": "Er antwortet nicht.",
+      "back": "Ele não responde.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-280",
+      "front": "Ich warte auf den Bus.",
+      "back": "Eu espero o ônibus.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-281",
+      "front": "Kannst du mir helfen?",
+      "back": "Você pode me ajudar?",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-282",
+      "front": "Sie hört gern Musik.",
+      "back": "Ela gosta de ouvir música.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-283",
+      "front": "Wir bleiben zu Hause.",
+      "back": "Nós ficamos em casa.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-284",
+      "front": "Ich lese ein Buch.",
+      "back": "Eu leio um livro.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-285",
+      "front": "Sie schreibt eine E-Mail.",
+      "back": "Ela escreve um e-mail.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-286",
+      "front": "Wann öffnet der Supermarkt?",
+      "back": "Quando o supermercado abre?",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-287",
+      "front": "Wann schließt das Geschäft?",
+      "back": "Quando a loja fecha?",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-288",
+      "front": "Ich bringe dir Wasser.",
+      "back": "Eu trago água para você.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-289",
+      "front": "Wann bekomme ich das Geld?",
+      "back": "Quando recebo o dinheiro?",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-290",
+      "front": "Ich stehe früh auf.",
+      "back": "Eu me levanto cedo.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-291",
+      "front": "Sie steht um sieben Uhr auf.",
+      "back": "Ela se levanta às sete horas.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-292",
+      "front": "Ich rufe dich morgen an.",
+      "back": "Eu te ligo amanhã.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-293",
+      "front": "Wann rufst du mich an?",
+      "back": "Quando você me liga?",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-294",
+      "front": "Wir kaufen heute ein.",
+      "back": "Nós fazemos compras hoje.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-295",
+      "front": "Wann fängt der Kurs an?",
+      "back": "Quando o curso começa?",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-296",
+      "front": "Ich steige hier aus.",
+      "back": "Eu desço aqui.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-297",
+      "front": "Kommst du mit?",
+      "back": "Você vem junto?",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-298",
+      "front": "Er spricht kein Deutsch.",
+      "back": "Ele não fala alemão.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-299",
+      "front": "Sie arbeitet heute nicht.",
+      "back": "Ela não trabalha hoje.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-300",
+      "front": "Wir brauchen eine Wohnung.",
+      "back": "Nós precisamos de um apartamento.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-301",
+      "front": "Habt ihr Hunger?",
+      "back": "Vocês estão com fome?",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-302",
+      "front": "Sie wohnen in Berlin.",
+      "back": "Eles moram em Berlim.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-303",
+      "front": "Wo arbeiten Sie?",
+      "back": "Onde o senhor ou a senhora trabalha?",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-304",
+      "front": "Können Sie mir helfen?",
+      "back": "O senhor ou a senhora pode me ajudar?",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-305",
+      "front": "Wir gehen heute nicht ins Kino.",
+      "back": "Nós não vamos ao cinema hoje.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-306",
+      "front": "Ich trinke Kaffee und esse Brot.",
+      "back": "Eu bebo café e como pão.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-307",
+      "front": "Ich bin müde, aber ich muss arbeiten.",
+      "back": "Estou cansado, mas preciso trabalhar.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-308",
+      "front": "Möchtest du Kaffee oder Tee?",
+      "back": "Você gostaria de café ou chá?",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-309",
+      "front": "Ich bleibe zu Hause, denn ich bin krank.",
+      "back": "Fico em casa, pois estou doente.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-310",
+      "front": "Ich lerne Deutsch, weil ich in Deutschland arbeiten möchte.",
+      "back": "Eu estudo alemão porque quero trabalhar na Alemanha.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-311",
+      "front": "Dann gehe ich nach Hause.",
+      "back": "Depois vou para casa.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-312",
+      "front": "Ich bin krank. Deshalb arbeite ich heute nicht.",
+      "back": "Estou doente. Por isso não trabalho hoje.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-313",
+      "front": "Ich spreche auch Englisch.",
+      "back": "Eu também falo inglês.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-314",
+      "front": "Ich habe gestern gearbeitet.",
+      "back": "Eu trabalhei ontem.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-315",
+      "front": "Ich habe Deutsch gelernt.",
+      "back": "Eu estudei alemão.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-316",
+      "front": "Ich habe Kaffee getrunken.",
+      "back": "Eu bebi café.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-317",
+      "front": "Wir haben Brot gekauft.",
+      "back": "Nós compramos pão.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-318",
+      "front": "Hast du schon gegessen?",
+      "back": "Você já comeu?",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-319",
+      "front": "Ich habe das nicht verstanden.",
+      "back": "Eu não entendi isso.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-320",
+      "front": "Was hast du gestern gemacht?",
+      "back": "O que você fez ontem?",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-321",
+      "front": "Ich bin nach Hause gegangen.",
+      "back": "Eu fui para casa.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-322",
+      "front": "Wir sind mit dem Bus gefahren.",
+      "back": "Nós fomos de ônibus.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-323",
+      "front": "Wann bist du gekommen?",
+      "back": "Quando você veio?",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-324",
+      "front": "Ich hatte keine Zeit.",
+      "back": "Eu não tinha tempo.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-325",
+      "front": "Wir waren gestern zu Hause.",
+      "back": "Nós estávamos em casa ontem.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-326",
+      "front": "Ich möchte einen Termin vereinbaren.",
+      "back": "Eu gostaria de marcar um horário.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-327",
+      "front": "Ich möchte mich anmelden.",
+      "back": "Eu gostaria de fazer meu registro.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-328",
+      "front": "Welche Dokumente brauche ich?",
+      "back": "De quais documentos eu preciso?",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-329",
+      "front": "Ich möchte ein Konto eröffnen.",
+      "back": "Eu gostaria de abrir uma conta.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-330",
+      "front": "Ich habe Kopfschmerzen.",
+      "back": "Estou com dor de cabeça.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-331",
+      "front": "Wo ist die nächste Apotheke?",
+      "back": "Onde fica a farmácia mais próxima?",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-332",
+      "front": "Meine Tochter hat Fieber.",
+      "back": "Minha filha está com febre.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-333",
+      "front": "Ich suche einen Kita-Platz für meine Tochter.",
+      "back": "Estou procurando uma vaga na creche para minha filha.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-334",
+      "front": "Ich habe eine Frage zur Rechnung.",
+      "back": "Tenho uma dúvida sobre a conta.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-335",
+      "front": "Können Sie bitte langsamer sprechen?",
+      "back": "O senhor ou a senhora pode falar mais devagar?",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-336",
+      "front": "Die Wohnung ist zu teuer.",
+      "back": "O apartamento é caro demais.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-337",
+      "front": "Das ist zu weit.",
+      "back": "Isso fica longe demais.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-338",
+      "front": "Das ist günstiger.",
+      "back": "Isso é mais barato.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-339",
+      "front": "Diese Wohnung ist größer.",
+      "back": "Este apartamento é maior.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-340",
+      "front": "Heute geht es mir besser.",
+      "back": "Hoje estou me sentindo melhor.",
+      "initial_due_days": 0
     }
   ],
   "archived_ids": [
