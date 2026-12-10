@@ -1372,6 +1372,12 @@
       "front": "Ich gebe dir das Geld.",
       "back": "Eu te dou o dinheiro.",
       "initial_due_days": 0
+    },
+    {
+      "id": "de-230",
+      "front": "Ich kaufe Brot.",
+      "back": "Eu compro pão.",
+      "initial_due_days": 0
     }
   ]
 }
