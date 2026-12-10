@@ -1348,6 +1348,30 @@
       "front": "Ich brauche Hilfe.",
       "back": "Eu preciso de ajuda.",
       "initial_due_days": 0
+    },
+    {
+      "id": "de-226",
+      "front": "Ich mag Musik.",
+      "back": "Eu gosto de música.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-227",
+      "front": "Ich sehe ein Auto.",
+      "back": "Eu vejo um carro.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-228",
+      "front": "Ich nehme einen Kaffee.",
+      "back": "Vou querer um café.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-229",
+      "front": "Ich gebe dir das Geld.",
+      "back": "Eu te dou o dinheiro.",
+      "initial_due_days": 0
     }
   ]
 }
