@@ -398,21 +398,53 @@ async function rateCard(kind){
 }
 function addBulk(){const deckId=$('addDeck').value,lines=$('bulkInput').value.split(/\n+/).map(x=>x.trim()).filter(Boolean);let added=0,bad=0;for(const line of lines){const p=line.indexOf('|');if(p<1){bad++;continue;}const front=line.slice(0,p).trim(),back=line.slice(p+1).trim();if(!front||!back){bad++;continue;}if(deckCards(deckId).some(c=>normalize(c.front)===normalize(front)&&normalize(c.back)===normalize(back)))continue;state.cards[deckId].push({id:`local-${deckId}-${Date.now()}-${Math.random().toString(36).slice(2)}`,remoteId:null,front,back,created:Date.now()+Math.random(),source:'local',schedules:{recognition:freshSchedule(Date.now()),production:freshSchedule(Date.now())}});added++;}$('bulkMsg').textContent=`${added} frase(s) adicionada(s)`+(bad?` · ${bad} inválida(s)`:'');if(added){$('bulkInput').value='';toast(`${added} frase(s) adicionada(s).`);}render();}
 async function syncDeck(deckId){
-  const res=await fetch(`./decks/${DECKS[deckId].file}?v=${Date.now()}`,{cache:'no-store'});if(!res.ok)throw new Error();const remote=await res.json();if(!remote||!Array.isArray(remote.cards))throw new Error();const local=state.cards[deckId],now=Date.now();let added=0,matched=0;
-  for(const rc of remote.cards){if(!rc.id||!rc.front||!rc.back)continue;let lc=local.find(c=>c.remoteId===rc.id)||local.find(c=>normalize(c.front)===normalize(rc.front)&&normalize(c.back)===normalize(rc.back));if(lc){lc.remoteId=rc.id;lc.front=rc.front;lc.back=rc.back;matched++;}else{const due=now+(Number(rc.initial_due_days)||0)*DAY;local.push({id:`remote-${deckId}-${rc.id}`,remoteId:rc.id,front:rc.front,back:rc.back,created:now+local.length,source:'remote',schedules:{recognition:freshSchedule(due),production:freshSchedule(due)}});added++;}}return{added,matched};
+  const res=await fetch(`./decks/${DECKS[deckId].file}?v=${Date.now()}`,{cache:'no-store'});
+  if(!res.ok)throw new Error('Deck unavailable');
+  const remote=await res.json();
+  if(!remote||!Array.isArray(remote.cards))throw new Error('Invalid deck');
+  const activeIds=new Set(remote.cards.map(c=>c.id));
+  const declared=remote.archived_ids??[];
+  if(!Array.isArray(declared)||declared.some(id=>typeof id!=='string'||!id||activeIds.has(id)))throw new Error('Invalid archive manifest');
+  const archiveIds=new Set(declared);
+  state.archivedCards ||= {en:[],de:[]};
+  const local=state.cards[deckId], archived=state.archivedCards[deckId] ||= [],now=Date.now();
+  let added=0,matched=0,archivedCount=0,restored=0;
+  const remoteKey=c=>c.remoteId||(c.id?.startsWith(`remote-${deckId}-`)?c.id.slice(`remote-${deckId}-`.length):null);
+  for(const rc of remote.cards){
+    if(!rc.id||!rc.front||!rc.back)continue;
+    let lc=local.find(c=>remoteKey(c)===rc.id);
+    if(!lc){
+      const idx=archived.findIndex(c=>remoteKey(c)===rc.id);
+      if(idx>=0){lc=archived.splice(idx,1)[0];delete lc.archived;local.push(lc);restored++;}
+    }
+    lc ||= local.find(c=>!remoteKey(c)&&normalize(c.front)===normalize(rc.front)&&normalize(c.back)===normalize(rc.back));
+    if(lc){lc.remoteId=rc.id;lc.front=rc.front;lc.back=rc.back;matched++;}
+    else{const due=now+(Number(rc.initial_due_days)||0)*DAY;local.push({id:`remote-${deckId}-${rc.id}`,remoteId:rc.id,front:rc.front,back:rc.back,created:now+local.length,source:'remote',schedules:{recognition:freshSchedule(due),production:freshSchedule(due)}});added++;}
+  }
+  for(let i=local.length-1;i>=0;i--){
+    const card=local[i],key=remoteKey(card);
+    if(!archiveIds.has(key))continue;
+    // Never discard a conflicting historical record.
+    if(archived.some(c=>c.id===card.id))throw new Error('Archive identity conflict');
+    card.archived=true;archived.push(card);local.splice(i,1);archivedCount++;
+  }
+  return {added,matched,archived:archivedCount,restored};
 }
 async function syncAll(showMessage=true){
   if(storageReadFault||storageWriteFault)return false;
   const before={};
+  const archiveBefore=JSON.stringify(state.archivedCards??null);
   try{
     for(const id of Object.keys(DECKS))before[id]=JSON.stringify(state.cards[id]||[]);
     const results={};
     for(const id of Object.keys(DECKS))results[id]=await syncDeck(id);
     if(!await save())throw new Error('StorageUnavailable');
+    if(Object.values(results).some(x=>x.archived||x.restored)){currentItem=null;flipped=false;sessionInitial=dueNow().length;sessionDone=0;}
     render();
     if(showMessage){
       const n=Object.values(results).reduce((total,x)=>total+x.added,0);
-      $('syncMsg').textContent=n?`${n} nova(s) frase(s) recebida(s).`:'Decks já estavam atualizados.';
+      const moved=Object.values(results).reduce((total,x)=>total+x.archived,0),restored=Object.values(results).reduce((total,x)=>total+x.restored,0);
+      $('syncMsg').textContent=moved||restored?`${n} novas · ${moved} arquivadas · ${restored} reativadas.`:n?`${n} nova(s) frase(s) recebida(s).`:'Decks já estavam atualizados.';
       toast(n?`${n} nova(s) frase(s) sincronizada(s).`:'Tudo sincronizado.');
     }
     return true;
@@ -420,6 +452,7 @@ async function syncAll(showMessage=true){
     // Synchronization may add many cards. Do not leave unsaved remote changes
     // mixed into the user's persisted revision history.
     for(const id of Object.keys(before))state.cards[id]=JSON.parse(before[id]);
+    const previousArchive=JSON.parse(archiveBefore);if(previousArchive===null)delete state.archivedCards;else state.archivedCards=previousArchive;
     if(showMessage)$('syncMsg').textContent='Não foi possível sincronizar. Os dados salvos foram preservados.';
     return false;
   }
@@ -457,7 +490,7 @@ $('settingsDeck').addEventListener('change',renderSettings);$('studyMode').addEv
 $('voiceSelect').addEventListener('change',()=>{const id=$('settingsDeck').value;state.settings.voiceByDeck[id]=$('voiceSelect').value;save();});$('settingsSpeed').addEventListener('change',()=>{const id=$('settingsDeck').value;state.settings.speedByDeck[id]=Number($('settingsSpeed').value)||1;if(id===selectedDeck())$('speed').value=String(state.settings.speedByDeck[id]);save();});$('speed').addEventListener('change',()=>{state.settings.speedByDeck[selectedDeck()]=Number($('speed').value)||1;save();});$('autoPlay').addEventListener('change',()=>{state.settings.autoPlay=$('autoPlay').checked;save();});$('testVoice').addEventListener('click',()=>{const id=$('settingsDeck').value,sample=id==='de'?'Hallo! Wie geht es dir?':'Hello! How are you today?';speakText(sample,id,Number($('settingsSpeed').value)||1);});
 
 if('serviceWorker'in navigator){
-  navigator.serviceWorker.register('./sw.js?v=2260-home',{scope:'./',updateViaCache:'none'})
+  navigator.serviceWorker.register('./sw.js?v=2261-archive',{scope:'./',updateViaCache:'none'})
     .then(reg=>reg.update())
     .catch(()=>{});
 }
