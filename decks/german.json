@@ -1312,6 +1312,42 @@
       "front": "Ich habe Angst.",
       "back": "Estou com medo.",
       "initial_due_days": 0
+    },
+    {
+      "id": "de-220",
+      "front": "Ich gehe nach Hause.",
+      "back": "Eu vou para casa.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-221",
+      "front": "Ich mache Sport.",
+      "back": "Eu pratico esporte.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-222",
+      "front": "Ich will schlafen.",
+      "back": "Eu quero dormir.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-223",
+      "front": "Ich kann Deutsch sprechen.",
+      "back": "Eu consigo falar alemão.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-224",
+      "front": "Ich muss arbeiten.",
+      "back": "Eu tenho que trabalhar.",
+      "initial_due_days": 0
+    },
+    {
+      "id": "de-225",
+      "front": "Ich brauche Hilfe.",
+      "back": "Eu preciso de ajuda.",
+      "initial_due_days": 0
     }
   ]
 }
